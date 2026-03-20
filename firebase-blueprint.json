@@ -1,0 +1,35 @@
+{
+  "entities": {
+    "AnalysisLog": {
+      "title": "Analysis Log",
+      "description": "A log of situation analysis performed by LifeBridge AI.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "The UID of the user who performed the analysis, or 'anonymous'."
+        },
+        "input": {
+          "type": "string",
+          "description": "The raw text input provided by the user."
+        },
+        "result": {
+          "type": "object",
+          "description": "The structured analysis result from Gemini."
+        },
+        "timestamp": {
+          "type": "string",
+          "format": "date-time",
+          "description": "The server-side timestamp when the log was created."
+        }
+      },
+      "required": ["userId", "input", "result", "timestamp"]
+    }
+  },
+  "firestore": {
+    "/analysis_logs/{logId}": {
+      "schema": "AnalysisLog",
+      "description": "Collection of analysis logs."
+    }
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "name": "LifeBridge AI",
+  "description": "Intelligent assistant bridging human intent and complex systems for emergency and healthcare scenarios.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone",
+    "geolocation"
+  ]
+}
